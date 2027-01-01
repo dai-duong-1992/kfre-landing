@@ -10,134 +10,144 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="vendor/lenis.css">
   <style>
+    /* shadcn-studio inspired tokens (radix-vega feel) + cinematic film */
     :root{
-      --ink:#182321; --muted:#5a6866; --paper:#f7f6f2; --paper-2:#efeeea;
-      --teal:#1f6a63; --teal-soft:#dcecea; --amber:#c98a4a; --line:#d9ddd9;
+      --background:#f7f6f2; --foreground:#182321; --muted:#efeeea; --muted-foreground:#5a6866;
+      --card:#ffffff; --card-foreground:#182321; --border:#d9ddd9; --input:#cfd7d4;
+      --primary:#1f6a63; --primary-foreground:#ffffff; --accent:#eef4f2; --ring:rgba(31,106,99,.25);
+      --radius:10px; --amber:#c98a4a;
       --serif:"Fraunces", Georgia, serif; --sans:"DM Sans", system-ui, -apple-system, sans-serif;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:auto}
-    body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-    img,canvas{display:block}
-    a{color:inherit}
-    .wrap{width:min(1180px, calc(100% - 48px));margin:0 auto}
-    .eyebrow{font-size:14px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:14px}
-    .eyebrow::before{content:"";width:28px;height:1px;background:var(--teal);flex:0 0 auto}
-    h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;margin:0}
-    h1{font-size:clamp(42px,6.4vw,88px);line-height:1.08;max-width:760px}
-    h2{font-size:clamp(32px,4.5vw,58px);line-height:1.12}
-    p{margin:0}
-    .lead{font-size:20px;color:#33403e;max-width:560px;line-height:1.78}
-    .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:4px;background:var(--teal);color:#fff;text-decoration:none;font-size:15px;font-weight:500;border:1px solid var(--teal);transition:transform .25s ease, background-color .25s ease;cursor:pointer;font-family:var(--sans)}
+    body{margin:0;font-family:var(--sans);color:var(--foreground);background:var(--background);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    img,canvas{display:block} a{color:inherit} p{margin:0} h1,h2,h3,h4{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;margin:0}
+    .container{width:min(1180px, calc(100% - 48px));margin:0 auto}
+    .eyebrow{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);display:flex;align-items:center;gap:14px}
+    .eyebrow::before{content:"";width:28px;height:1px;background:var(--primary);flex:0 0 auto}
+    h1{font-size:clamp(42px,6.4vw,84px);line-height:1.08;max-width:760px}
+    h2{font-size:clamp(32px,4.5vw,56px);line-height:1.12}
+    .lead{font-size:20px;color:#33403e;max-width:580px;line-height:1.8}
+    .muted{color:var(--muted-foreground)}
+    /* shadcn-like primitives */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:8px;background:var(--primary);color:var(--primary-foreground);text-decoration:none;font-size:15px;font-weight:500;border:1px solid var(--primary);transition:transform .2s ease, background-color .2s ease;cursor:pointer;font-family:var(--sans);white-space:nowrap}
     .btn:hover{background:#18544e;transform:translateY(-1px)}
-    .btn-ghost{background:transparent;color:var(--ink);border-color:#b9c5c2}
-    .btn-ghost:hover{background:#fff}
+    .btn-outline{background:transparent;color:var(--foreground);border-color:var(--border)}
+    .btn-outline:hover{background:#fff}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--accent);color:var(--primary);font-size:13px;font-weight:600;border:1px solid #d7e6e3}
+    .card{background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.03)}
+    .input,.select{width:100%;padding:13px 14px;border:1px solid var(--input);background:#fff;font:inherit;font-size:15px;color:var(--foreground);border-radius:8px;outline:none;min-height:48px}
+    .input:focus,.select:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--ring)}
+    .label{display:block;font-size:14px;font-weight:500;color:#3f4a48;margin-bottom:6px}
+
+    /* preloader */
     .preloader{position:fixed;inset:0;background:#182321;z-index:100;display:flex;align-items:flex-end;padding:40px}
     .preloader-inner{width:min(420px,100%)}
     .preloader-label{color:#b7c7c3;font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;font-family:var(--sans)}
     .preloader-track{height:2px;background:rgba(255,255,255,.15);overflow:hidden}
     .preloader-bar{height:100%;width:100%;background:#9fd3ca;transform:scaleX(0);transform-origin:left}
     .preloader-name{font-family:var(--serif);color:#eef3f1;font-size:28px;margin-top:18px}
-    .nav{position:fixed;top:0;left:0;right:0;z-index:30;padding:20px 0;transition:background-color .3s ease, box-shadow .3s ease}
-    .nav.scrolled{background:rgba(247,246,242,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
-    .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{font-family:var(--serif);font-size:22px;text-decoration:none;letter-spacing:-.01em}
-    .brand span{color:var(--teal)}
-    .nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px;color:#3e4a48}
-    .nav-links a{text-decoration:none}.nav-links a:hover{color:var(--teal)}
 
-    /* intro */
-    .hero{padding:150px 0 56px;background:var(--paper);border-bottom:1px solid var(--line)}
+    /* navbar (shadcn-studio navbar-component pattern) */
+    .nav{position:fixed;top:0;left:0;right:0;z-index:30;padding:18px 0;transition:background-color .3s ease, box-shadow .3s ease}
+    .nav.scrolled{background:rgba(247,246,242,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--border)}
+    .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-family:var(--serif);font-size:22px;text-decoration:none;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:10px}
+    .brand-mark{width:28px;height:28px;border-radius:8px;background:var(--primary);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-family:var(--sans);font-weight:700}
+    .nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px;color:#3e4a48}
+    .nav-links a{text-decoration:none}.nav-links a:hover{color:var(--primary)}
+
+    /* hero (shadcn-studio hero-section pattern: badge + headline + ctas) */
+    .hero{padding:148px 0 60px;background:var(--background);border-bottom:1px solid var(--border)}
     .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
-    .hero h1{margin:22px 0 28px}.hero .lead{margin-bottom:36px}
-    .hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-    .hero-note{margin-top:28px;font-size:14px;color:var(--muted);max-width:500px}
-    .stat-card{background:#fff;border:1px solid rgba(31,106,99,.14);padding:28px 30px;max-width:340px;justify-self:end}
-    .stat-card .num{font-family:var(--serif);font-size:54px;line-height:1;color:var(--teal)}
+    .hero h1{margin:20px 0 26px}
+    .hero .lead{margin-bottom:34px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+    .hero-note{margin-top:24px;font-size:14px;color:var(--muted-foreground);max-width:520px}
+    .stat-card{padding:28px 30px;max-width:340px;justify-self:end}
+    .stat-card .num{font-family:var(--serif);font-size:52px;line-height:1;color:var(--primary)}
     .stat-card p{margin-top:10px;font-size:15px;color:#3f4a48;line-height:1.7}
     .split-word-mask{display:inline-block;overflow:hidden;vertical-align:top;padding-top:.14em;margin-top:-.14em;padding-bottom:.08em;margin-bottom:-.08em}
     .split-word{display:inline-block;will-change:transform,opacity,filter}
 
-    /* FILM: the scroll-scrubbed movie */
+    /* FILM (cinematic-scroll-storytelling: pinned scrub, plays forward+reverse) */
     .film{background:#111a19;color:#eef3f1}
-    .film-head{padding:36px 0 18px;background:#111a19}
+    .film-head{padding:40px 0 18px;background:#111a19}
     .film-head .row{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
     .film-head .eyebrow{color:#9fd3ca}.film-head .eyebrow::before{background:#9fd3ca}
     .film-head h2{color:#f3f6f4;margin-top:16px;max-width:820px}
-    .film-head .sub{margin-top:14px;color:#c3d2ce;max-width:700px;line-height:1.85;font-size:17px}
+    .film-head .sub{margin-top:14px;color:#c3d2ce;max-width:720px;line-height:1.85;font-size:17px}
     .film-pin{height:100svh;position:relative;overflow:hidden;background:#0f1817}
     .film-canvas-wrap{position:absolute;inset:0;overflow:hidden;background:#0f1817}
-    /* key: cover, never distort */
     .film-canvas-wrap canvas,.film-canvas-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
     .film-canvas-wrap canvas{z-index:2}
-    .film-canvas-wrap img{z-index:1;filter:saturate(.9) brightness(.92)}
+    .film-canvas-wrap img{z-index:1;filter:saturate(.9) brightness(.9)}
     .film-overlay{position:absolute;inset:0;z-index:3;pointer-events:none;
-      background:
-        linear-gradient(180deg, rgba(12,20,19,.18) 0%, rgba(12,20,19,.05) 35%, rgba(12,20,19,.55) 72%, rgba(12,20,19,.82) 100%),
-        linear-gradient(90deg, rgba(12,20,19,.55) 0%, rgba(12,20,19,.10) 55%, rgba(12,20,19,.25) 100%);
-    }
+      background:linear-gradient(180deg, rgba(12,20,19,.18) 0%, rgba(12,20,19,.06) 35%, rgba(12,20,19,.58) 72%, rgba(12,20,19,.86) 100%),
+                 linear-gradient(90deg, rgba(12,20,19,.55) 0%, rgba(12,20,19,.10) 55%, rgba(12,20,19,.25) 100%)}
+    .film-vignette{position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 180px rgba(0,0,0,.35)}
+    .film-hint{position:absolute;top:92px;right:24px;z-index:4;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d5e3e0;background:rgba(0,0,0,.28);padding:10px 12px;border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(4px);border-radius:6px}
     .film-copy{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:0 0 44px}
     .film-copy-inner{width:min(1180px, calc(100% - 48px));margin:0 auto}
     .film-k{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9fd3ca;margin-bottom:14px;font-weight:600}
-    .film-title{font-family:var(--serif);font-size:clamp(34px,5vw,68px);line-height:1.1;color:#f4f7f6;max-width:860px;margin:0 0 16px}
+    .film-title{font-family:var(--serif);font-size:clamp(32px,4.8vw,64px);line-height:1.1;color:#f4f7f6;max-width:860px;margin:0 0 16px}
     .film-body{font-size:18px;line-height:1.85;color:#d7e3e0;max-width:640px}
     .film-hud{margin-top:28px;display:flex;align-items:center;gap:16px;color:#c8d6d3;font-size:13px;max-width:760px}
     .film-bar{flex:1;height:3px;background:rgba(255,255,255,.22);position:relative;overflow:hidden;border-radius:2px}
     .film-bar-fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:#9fd3ca}
     .film-step{font-variant-numeric:tabular-nums;letter-spacing:.08em;color:#cfe0dc;min-width:92px}
     .film-frame-no{font-variant-numeric:tabular-nums;color:#b9c9c6;min-width:98px;text-align:right}
-    .film-hint{position:absolute;top:92px;right:24px;z-index:4;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d5e3e0;background:rgba(0,0,0,.28);padding:10px 12px;border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(4px)}
-    .film-vignette{position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 180px rgba(0,0,0,.35)}
 
-    /* chapters summary */
-    .story-notes{background:var(--paper);padding:0;border-bottom:1px solid var(--line)}
+    /* notes (shadcn-studio features/steps style) */
+    .story-notes{background:var(--background);padding:0;border-bottom:1px solid var(--border)}
     .notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-    .note{padding:32px 32px;border-right:1px solid var(--line);min-height:170px;background:var(--paper);transition:background-color .3s ease}
+    .note{padding:32px 32px;border-right:1px solid var(--border);min-height:170px;background:var(--background);transition:background-color .3s ease}
     .note:last-child{border-right:0}
     .note .n{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:12px;display:block}
     .note h3{font-size:26px;line-height:1.2;margin-bottom:10px}
-    .note p{color:var(--muted);line-height:1.8;font-size:16px}
+    .note p{color:var(--muted-foreground);line-height:1.8;font-size:16px}
     .note.active{background:#eef4f2}
-    .note.active h3{color:var(--teal)}
+    .note.active h3{color:var(--primary)}
 
-    /* content */
+    /* sections */
     section.content{padding:96px 0}
     .section-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
     .section-head .lede{font-size:19px;color:#3e4543;line-height:1.85;max-width:560px;justify-self:end}
     .section-head h2{margin-top:18px}
-    .facts{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .facts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
-    .fact{padding:36px 36px 0 0;margin-right:36px;border-right:1px solid var(--line)}
+    .facts{border-bottom:1px solid var(--border)}
+    .facts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--border)}
+    .fact{padding:36px 36px 0 0;margin-right:36px;border-right:1px solid var(--border)}
     .fact:last-child{border-right:0;margin-right:0;padding-right:0}
-    .fact .big{font-family:var(--serif);font-size:clamp(44px,4.5vw,68px);line-height:1;color:var(--ink)}
-    .fact .big em{font-style:normal;color:var(--teal)}
-    .fact p{margin-top:16px;font-size:16px;color:var(--muted);line-height:1.75;max-width:320px}
-    .equation{background:#1d2b29;color:#eef3f1}.equation .eyebrow{color:#9fd3ca}.equation .eyebrow::before{background:#9fd3ca}
+    .fact .big{font-family:var(--serif);font-size:clamp(44px,4.5vw,68px);line-height:1;color:var(--foreground)}
+    .fact .big em{font-style:normal;color:var(--primary)}
+    .fact p{margin-top:16px;font-size:16px;color:var(--muted-foreground);line-height:1.75;max-width:320px}
+
+    .equation{background:#1d2b29;color:#eef3f1}
+    .equation .eyebrow{color:#9fd3ca}.equation .eyebrow::before{background:#9fd3ca}
     .equation h2{color:#f3f6f4}.equation .lede{color:#c9d5d2}
     .eq-layout{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
     .eq-points{display:grid;gap:26px;margin-top:10px}.eq-point{display:flex;gap:18px}
-    .eq-point .mark{width:42px;height:42px;border:1px solid rgba(159,211,202,.35);color:#9fd3ca;display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:14px}
+    .eq-point .mark{width:42px;height:42px;border:1px solid rgba(159,211,202,.35);color:#9fd3ca;display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:14px;border-radius:8px}
     .eq-point h3{font-size:22px;color:#f2f5f4;margin-bottom:6px}.eq-point p{color:#c5d1ce;font-size:16px;line-height:1.75}
-    .calc{background:#f7f6f2;color:var(--ink);padding:34px;border-radius:2px}
-    .calc h3{font-size:30px;margin:10px 0 8px}.calc .sub{color:var(--muted);font-size:15px;line-height:1.75;margin-bottom:22px}
+    .calc{padding:34px}
+    .calc h3{font-size:30px;margin:10px 0 8px}.calc .sub{color:var(--muted-foreground);font-size:15px;line-height:1.75;margin-bottom:22px}
     .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    label{display:block;font-size:14px;font-weight:500;color:#3f4a48;margin-bottom:6px}
-    input,select{width:100%;padding:13px 14px;border:1px solid #cfd7d4;background:#fff;font:inherit;font-size:15px;color:var(--ink);border-radius:3px;outline:none;min-height:48px}
-    input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,106,99,.08)}
-    .calc .btn{width:100%;justify-content:center;margin-top:18px;font-size:15px;font-weight:600}
-    .result{margin-top:20px;padding:20px;background:var(--teal-soft);border:1px solid #c8dbd8;display:none}.result.show{display:block}
-    .result .k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:600}
+    .calc .btn{width:100%;margin-top:18px;font-size:15px;font-weight:600}
+    .result{margin-top:20px;padding:20px;background:var(--teal-soft);border:1px solid #c8dbd8;border-radius:8px;display:none}.result.show{display:block}
+    .result .k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);font-weight:600}
     .result .vals{display:flex;gap:28px;margin-top:10px;flex-wrap:wrap}
     .result .val{font-family:var(--serif);font-size:40px;color:#164e49;line-height:1}
     .result .val small{font-size:16px;font-family:var(--sans);color:#47605d;font-weight:500}
     .result .disc{margin-top:14px;font-size:14px;color:#556564;line-height:1.75}
-    .action{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+    .action{background:var(--paper-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
     .action-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
     .steps{margin-top:30px;display:grid;gap:18px}.step{display:flex;gap:16px}
-    .step b{font-family:var(--serif);font-size:20px;color:var(--teal);min-width:28px}.step span{color:#3f4a48;line-height:1.75}
-    .cta-box{background:var(--paper);border:1px solid var(--line);padding:38px}
-    .cta-box h3{font-size:32px;margin:12px 0 14px;line-height:1.2}.cta-box p{color:var(--muted);line-height:1.8;margin-bottom:22px}
-    footer{padding:44px 0 56px}.foot{display:flex;justify-content:space-between;gap:30px;align-items:flex-start;border-top:1px solid var(--line);padding-top:28px}
+    .step b{font-family:var(--serif);font-size:20px;color:var(--primary);min-width:28px}.step span{color:#3f4a48;line-height:1.75}
+    .cta-box{padding:38px}
+    .cta-box h3{font-size:32px;margin:12px 0 14px;line-height:1.2}.cta-box p{color:var(--muted-foreground);line-height:1.8;margin-bottom:22px}
+
+    footer{padding:44px 0 56px}.foot{display:flex;justify-content:space-between;gap:30px;align-items:flex-start;border-top:1px solid var(--border);padding-top:28px}
     .foot p{font-size:14px;color:#6a7573;max-width:720px;line-height:1.8}.foot .brand{font-size:20px}
 
     @media (max-width: 980px){
@@ -145,25 +155,23 @@
       .stat-card{justify-self:start;max-width:none}
       .section-head .lede{justify-self:start}
       .facts-grid{grid-template-columns:1fr;gap:28px}
-      .fact{border-right:0;border-bottom:1px solid var(--line);padding:0 0 28px;margin:0}.fact:last-child{border-bottom:0;padding-bottom:0}
+      .fact{border-right:0;border-bottom:1px solid var(--border);padding:0 0 28px;margin:0}.fact:last-child{border-bottom:0;padding-bottom:0}
       .notes-grid{grid-template-columns:1fr}
-      .note{border-right:0;border-bottom:1px solid var(--line)}
-      .note:last-child{border-bottom:0}
+      .note{border-right:0;border-bottom:1px solid var(--border)} .note:last-child{border-bottom:0}
     }
     @media (max-width: 720px){
-      .wrap{width:min(1180px, calc(100% - 40px))}
+      .container{width:min(1180px, calc(100% - 40px))}
       .nav-links{display:none}.fields{grid-template-columns:1fr}
       section.content{padding:72px 0}.lead{font-size:18px}.hero h1{max-width:100%}
       .hero{padding:124px 0 40px}
-      .film-copy{padding-bottom:24px}
+      .film-copy{padding-bottom:22px}
       .film-copy-inner{width:min(1180px, calc(100% - 40px))}
-      .film-caption p{font-size:28px}
+      .film-title{font-size:32px}
       .film-body{font-size:15px;line-height:1.75}
-      .film-hud{margin-top:20px;gap:10px}
+      .film-hud{margin-top:18px;gap:10px}
       .film-frame-no{display:none}
       .film-hint{top:86px;right:16px}
-      .film-overlay{background:
-        linear-gradient(180deg, rgba(12,20,19,.16) 0%, rgba(12,20,19,.10) 30%, rgba(12,20,19,.62) 68%, rgba(12,20,19,.88) 100%);}
+      .film-overlay{background:linear-gradient(180deg, rgba(12,20,19,.16) 0%, rgba(12,20,19,.10) 30%, rgba(12,20,19,.62) 68%, rgba(12,20,19,.90) 100%)}
     }
     @media (prefers-reduced-motion: reduce){
       .btn{transition:none}
@@ -180,51 +188,54 @@
     </div>
   </div>
 
+  <!-- Shadcn Studio: navbar-component pattern (adapted static) -->
   <nav class="nav" id="nav">
-    <div class="wrap nav-in">
-      <a class="brand" href="#top">KFRE<span>.</span></a>
+    <div class="container nav-in">
+      <a class="brand" href="#top"><span class="brand-mark">K</span><span>KFRE<span style="color:var(--primary)">.</span></span></a>
       <ul class="nav-links">
         <li><a href="#film">Thước phim</a></li>
         <li><a href="#equation">Công thức</a></li>
         <li><a href="#calculator">Tính nguy cơ</a></li>
       </ul>
-      <a class="btn btn-ghost" href="#calculator" style="padding:12px 20px">Kiểm tra nguy cơ</a>
+      <a class="btn btn-outline" href="#calculator" style="padding:12px 20px">Kiểm tra nguy cơ</a>
     </div>
   </nav>
 
+  <!-- Shadcn Studio: hero-section pattern (badge + headline + CTA) + cinematic entry -->
   <header class="hero" id="top">
-    <div class="wrap hero-grid">
+    <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow hero-anim">The Kidney Failure Risk Equation</p>
+        <span class="badge hero-anim">Công cụ y khoa · Đã kiểm chứng 30+ quốc gia</span>
         <h1 data-split-reveal>Biết nguy cơ suy thận, sớm đủ để hành động.</h1>
         <p class="lead hero-anim">KFRE ước tính xác suất suy thận sau 2 và 5 năm cho người bệnh thận mạn (CKD giai đoạn 3–5), dựa trên vài chỉ số quen thuộc.</p>
         <div class="hero-actions hero-anim">
           <a class="btn" href="#calculator">Tính nguy cơ của bạn</a>
-          <a class="btn btn-ghost" href="#film">Xem thước phim</a>
+          <a class="btn btn-outline" href="#film">Xem thước phim</a>
         </div>
-        <p class="hero-note hero-anim">Dành cho CKD giai đoạn 3–5. Công thức đã được kiểm chứng tại hơn 30 quốc gia.</p>
+        <p class="hero-note hero-anim">Dành cho CKD giai đoạn 3–5. Nội dung tham chiếu kidneyfailurerisk.com / JAMA.</p>
       </div>
-      <div class="stat-card hero-anim">
+      <div class="card stat-card hero-anim">
         <div class="num">2–5 năm</div>
-        <p>Xác suất phải lọc thận hoặc ghép thận, tính từ chính các chỉ số của bạn.</p>
+        <p>Xác suất phải lọc thận hoặc ghép thận, tính từ chính các chỉ số của bạn (eGFR, albumin niệu, tuổi, giới tính).</p>
       </div>
     </div>
   </header>
 
+  <!-- cinematic-scroll-storytelling: pinned scroll-scrub film (forward + reverse) -->
   <section class="film" id="film">
     <div class="film-head">
-      <div class="wrap row">
+      <div class="container row">
         <div>
           <p class="eyebrow" data-reveal>Thước phim</p>
           <h2 data-split-reveal>Cuộn để tua câu chuyện. Mỗi đoạn là một nhịp phim.</h2>
-          <p class="sub" data-reveal>Một thước phim liên tục: cuộn xuống chạy tới, cuộn lên tua ngược. Không ảnh tĩnh rời rạc — chỉ một chuyển động kể chuyện.</p>
+          <p class="sub" data-reveal>Một thước phim liên tục: cuộn xuống chạy tới, cuộn lên tua ngược. Chuyển động kể chuyện, không phải ảnh tĩnh rời rạc.</p>
         </div>
       </div>
     </div>
 
     <div class="film-pin" data-film-pin>
       <div class="film-canvas-wrap" data-film-wrap>
-        <img src="assets/hero.webp" data-film-poster alt="Hình ảnh minh hoạ sức khoẻ thận" width="1344" height="752" decoding="async">
+        <img src="assets/hero.webp" data-film-poster alt="Hình minh hoạ chủ đề sức khoẻ thận" width="1344" height="752" decoding="async">
         <canvas data-film-canvas width="1280" height="720" aria-label="Thước phim minh hoạ câu chuyện sức khoẻ thận"></canvas>
         <div class="film-overlay"></div>
         <div class="film-vignette"></div>
@@ -244,8 +255,9 @@
       </div>
     </div>
 
+    <!-- Shadcn Studio: features-section (3 cards) adapted as story steps -->
     <div class="story-notes">
-      <div class="notes-grid wrap" style="width:min(1280px, calc(100% - 48px)); padding:0;">
+      <div class="notes-grid container" style="padding:0;">
         <div class="note active" data-note="0">
           <span class="n">01 · Thấu hiểu</span>
           <h3>Chỉ số lên tiếng</h3>
@@ -265,8 +277,9 @@
     </div>
   </section>
 
+  <!-- Shadcn Studio: statistics-component pattern adapted -->
   <section class="facts content" id="about">
-    <div class="wrap">
+    <div class="container">
       <div class="section-head">
         <div>
           <p class="eyebrow" data-reveal>Bệnh thận mạn</p>
@@ -291,8 +304,9 @@
     </div>
   </section>
 
+  <!-- Shadcn Studio: feature points + form card pattern -->
   <section class="equation content" id="equation">
-    <div class="wrap">
+    <div class="container">
       <div class="section-head">
         <div>
           <p class="eyebrow" data-reveal>Công thức</p>
@@ -306,15 +320,15 @@
           <div class="eq-point" data-reveal><div class="mark">02</div><div><h3>Dựa trên xét nghiệm sẵn có</h3><p>Chỉ cần eGFR và albumin niệu — những chỉ số bạn thường đã có trong kết quả khám.</p></div></div>
           <div class="eq-point" data-reveal><div class="mark">03</div><div><h3>Phục vụ quyết định thực tế</h3><p>Một tỷ lệ phần trăm cụ thể giúp người bệnh và bác sĩ quyết định theo dõi, điều trị hay chuẩn bị kế hoạch chăm sóc.</p></div></div>
         </div>
-        <div class="calc" id="calculator">
+        <div class="card calc" id="calculator">
           <p class="eyebrow">Tính nhanh</p>
           <h3>Nguy cơ của bạn là bao nhiêu?</h3>
           <p class="sub">Ước tính xác suất suy thận sau 2 và 5 năm. Đây là bản ước tính minh hoạ — hãy trao đổi kết quả với bác sĩ.</p>
           <div class="fields">
-            <div><label for="age">Tuổi</label><input id="age" type="number" min="18" max="100" value="60" inputmode="numeric"></div>
-            <div><label for="sex">Giới tính</label><select id="sex"><option value="male">Nam</option><option value="female">Nữ</option></select></div>
-            <div><label for="egfr">eGFR (mL/phút/1,73 m²)</label><input id="egfr" type="number" min="5" max="90" value="35" inputmode="numeric"></div>
-            <div><label for="acr">Albumin niệu (mg/g)</label><input id="acr" type="number" min="0" step="1" value="300" inputmode="numeric"></div>
+            <div><label class="label" for="age">Tuổi</label><input class="input" id="age" type="number" min="18" max="100" value="60" inputmode="numeric"></div>
+            <div><label class="label" for="sex">Giới tính</label><select class="select" id="sex"><option value="male">Nam</option><option value="female">Nữ</option></select></div>
+            <div><label class="label" for="egfr">eGFR (mL/phút/1,73 m²)</label><input class="input" id="egfr" type="number" min="5" max="90" value="35" inputmode="numeric"></div>
+            <div><label class="label" for="acr">Albumin niệu (mg/g)</label><input class="input" id="acr" type="number" min="0" step="1" value="300" inputmode="numeric"></div>
           </div>
           <button class="btn" id="calcBtn" type="button">Tính nguy cơ của tôi</button>
           <div class="result" id="result" aria-live="polite">
@@ -330,8 +344,9 @@
     </div>
   </section>
 
+  <!-- Shadcn Studio: cta-section pattern -->
   <section class="action content">
-    <div class="wrap action-grid">
+    <div class="container action-grid">
       <div>
         <p class="eyebrow" data-reveal>Bước tiếp theo</p>
         <h2 data-split-reveal>Mang một con số vào buổi trao đổi tiếp theo.</h2>
@@ -341,7 +356,7 @@
           <div class="step" data-reveal><b>3</b><span>Trao đổi con số này với bác sĩ để lên kế hoạch theo dõi và điều trị.</span></div>
         </div>
       </div>
-      <div class="cta-box" data-reveal>
+      <div class="card cta-box" data-reveal>
         <p class="eyebrow">Sớm vẫn hơn muộn</p>
         <h3>Thời điểm tốt nhất là trước khi có triệu chứng.</h3>
         <p>Bệnh thận thường tiến triển âm thầm. Một ước tính nguy cơ rõ ràng giúp bạn và đội ngũ chăm sóc bảo vệ thận sớm hơn.</p>
@@ -350,10 +365,11 @@
     </div>
   </section>
 
+  <!-- Shadcn Studio: footer-component-01 pattern (adapted) -->
   <footer>
-    <div class="wrap foot">
+    <div class="container foot">
       <div>
-        <div class="brand">KFRE<span style="color:var(--teal)">.</span></div>
+        <div class="brand"><span class="brand-mark">K</span><span>KFRE<span style="color:var(--primary)">.</span></span></div>
         <p style="margin-top:14px">Kidney Failure Risk Equation — landing page mẫu (redesign demo). Dựa trên Tangri và cộng sự, JAMA 2011 &amp; 2016; nội dung tham chiếu kidneyfailurerisk.com. Không phải tư vấn y khoa.</p>
       </div>
       <p>Nguồn: kidneyfailurerisk.com · JAMA 2011;305(15) · JAMA 2016;315(2).</p>
