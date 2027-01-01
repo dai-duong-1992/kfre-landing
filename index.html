@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KFRE — Biết nguy cơ suy thận, sớm đủ để hành động</title>
-  <meta name="description" content="Landing page mẫu cho Kidney Failure Risk Equation (KFRE): hiểu bệnh thận mạn, xem yếu tố nguy cơ và ước tính xác suất suy thận sau 2–5 năm.">
+  <meta name="description" content="KFRE: thước phim cuộn kể câu chuyện bệnh thận mạn và ước tính nguy cơ suy thận sau 2–5 năm.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
     *{box-sizing:border-box}
     html{scroll-behavior:auto}
     body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-    img,canvas{display:block;max-width:100%}
+    img,canvas{display:block}
     a{color:inherit}
     .wrap{width:min(1180px, calc(100% - 48px));margin:0 auto}
     .eyebrow{font-size:14px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:14px}
@@ -45,11 +45,11 @@
     .brand span{color:var(--teal)}
     .nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px;color:#3e4a48}
     .nav-links a{text-decoration:none}.nav-links a:hover{color:var(--teal)}
-    /* hero intro */
+
+    /* intro */
     .hero{padding:150px 0 56px;background:var(--paper);border-bottom:1px solid var(--line)}
     .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
-    .hero h1{margin:22px 0 28px}
-    .hero .lead{margin-bottom:36px}
+    .hero h1{margin:22px 0 28px}.hero .lead{margin-bottom:36px}
     .hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
     .hero-note{margin-top:28px;font-size:14px;color:var(--muted);max-width:500px}
     .stat-card{background:#fff;border:1px solid rgba(31,106,99,.14);padding:28px 30px;max-width:340px;justify-self:end}
@@ -57,30 +57,50 @@
     .stat-card p{margin-top:10px;font-size:15px;color:#3f4a48;line-height:1.7}
     .split-word-mask{display:inline-block;overflow:hidden;vertical-align:top;padding-top:.14em;margin-top:-.14em;padding-bottom:.08em;margin-bottom:-.08em}
     .split-word{display:inline-block;will-change:transform,opacity,filter}
-    /* sticky storytelling */
-    .story{padding:0;background:#eceae6;border-bottom:1px solid var(--line)}
-    .story-top{padding:40px 0 0}
-    .story-top .wrap{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
-    .story-top h2{margin-top:16px;max-width:720px}
-    .story-progress{font-size:14px;color:var(--muted);padding-bottom:8px}
-    .story-progress b{color:var(--teal);font-weight:600}
-    .story-pin{display:grid;grid-template-columns:1fr 1fr;min-height:100svh;align-items:start}
-    .story-media{position:sticky;top:72px;height:calc(100svh - 72px);overflow:hidden;background:#d6dbd8}
-    .story-media canvas,.story-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-    .story-media canvas{z-index:2}
-    .story-media img{z-index:1}
-    .story-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(24,35,33,.02) 0%, rgba(24,35,33,.18) 100%);z-index:3;pointer-events:none}
-    .story-caption{position:absolute;left:28px;bottom:28px;right:28px;z-index:4;color:#f3f5f3;max-width:420px}
-    .story-caption .cap-k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#bfe0da;margin-bottom:10px;font-weight:600}
-    .story-caption p{font-family:var(--serif);font-size:clamp(24px,3vw,36px);line-height:1.2;margin:0}
-    .story-chapters{padding:8vh 0 10vh}
-    .chapter{min-height:72vh;display:flex;align-items:center;padding:40px 8vw}
-    .chapter-inner{max-width:480px;background:rgba(247,246,242,.86);backdrop-filter:blur(6px);padding:34px 32px;border:1px solid rgba(24,35,33,.08)}
-    .chapter-num{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:14px;display:block}
-    .chapter h3{font-size:clamp(30px,3.2vw,42px);line-height:1.15;margin-bottom:16px}
-    .chapter p{font-size:17px;color:#40504d;line-height:1.85}
-    .chapter .mini{margin-top:18px;font-size:14px;color:var(--muted);padding-top:16px;border-top:1px solid var(--line)}
-    /* sections */
+
+    /* FILM: the scroll-scrubbed movie */
+    .film{background:#111a19;color:#eef3f1}
+    .film-head{padding:36px 0 18px;background:#111a19}
+    .film-head .row{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
+    .film-head .eyebrow{color:#9fd3ca}.film-head .eyebrow::before{background:#9fd3ca}
+    .film-head h2{color:#f3f6f4;margin-top:16px;max-width:820px}
+    .film-head .sub{margin-top:14px;color:#c3d2ce;max-width:700px;line-height:1.85;font-size:17px}
+    .film-pin{height:100svh;position:relative;overflow:hidden;background:#0f1817}
+    .film-canvas-wrap{position:absolute;inset:0;overflow:hidden;background:#0f1817}
+    /* key: cover, never distort */
+    .film-canvas-wrap canvas,.film-canvas-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+    .film-canvas-wrap canvas{z-index:2}
+    .film-canvas-wrap img{z-index:1;filter:saturate(.9) brightness(.92)}
+    .film-overlay{position:absolute;inset:0;z-index:3;pointer-events:none;
+      background:
+        linear-gradient(180deg, rgba(12,20,19,.18) 0%, rgba(12,20,19,.05) 35%, rgba(12,20,19,.55) 72%, rgba(12,20,19,.82) 100%),
+        linear-gradient(90deg, rgba(12,20,19,.55) 0%, rgba(12,20,19,.10) 55%, rgba(12,20,19,.25) 100%);
+    }
+    .film-copy{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:0 0 44px}
+    .film-copy-inner{width:min(1180px, calc(100% - 48px));margin:0 auto}
+    .film-k{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9fd3ca;margin-bottom:14px;font-weight:600}
+    .film-title{font-family:var(--serif);font-size:clamp(34px,5vw,68px);line-height:1.1;color:#f4f7f6;max-width:860px;margin:0 0 16px}
+    .film-body{font-size:18px;line-height:1.85;color:#d7e3e0;max-width:640px}
+    .film-hud{margin-top:28px;display:flex;align-items:center;gap:16px;color:#c8d6d3;font-size:13px;max-width:760px}
+    .film-bar{flex:1;height:3px;background:rgba(255,255,255,.22);position:relative;overflow:hidden;border-radius:2px}
+    .film-bar-fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:#9fd3ca}
+    .film-step{font-variant-numeric:tabular-nums;letter-spacing:.08em;color:#cfe0dc;min-width:92px}
+    .film-frame-no{font-variant-numeric:tabular-nums;color:#b9c9c6;min-width:98px;text-align:right}
+    .film-hint{position:absolute;top:92px;right:24px;z-index:4;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d5e3e0;background:rgba(0,0,0,.28);padding:10px 12px;border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(4px)}
+    .film-vignette{position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 180px rgba(0,0,0,.35)}
+
+    /* chapters summary */
+    .story-notes{background:var(--paper);padding:0;border-bottom:1px solid var(--line)}
+    .notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+    .note{padding:32px 32px;border-right:1px solid var(--line);min-height:170px;background:var(--paper);transition:background-color .3s ease}
+    .note:last-child{border-right:0}
+    .note .n{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:12px;display:block}
+    .note h3{font-size:26px;line-height:1.2;margin-bottom:10px}
+    .note p{color:var(--muted);line-height:1.8;font-size:16px}
+    .note.active{background:#eef4f2}
+    .note.active h3{color:var(--teal)}
+
+    /* content */
     section.content{padding:96px 0}
     .section-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
     .section-head .lede{font-size:19px;color:#3e4543;line-height:1.85;max-width:560px;justify-self:end}
@@ -119,26 +139,31 @@
     .cta-box h3{font-size:32px;margin:12px 0 14px;line-height:1.2}.cta-box p{color:var(--muted);line-height:1.8;margin-bottom:22px}
     footer{padding:44px 0 56px}.foot{display:flex;justify-content:space-between;gap:30px;align-items:flex-start;border-top:1px solid var(--line);padding-top:28px}
     .foot p{font-size:14px;color:#6a7573;max-width:720px;line-height:1.8}.foot .brand{font-size:20px}
+
     @media (max-width: 980px){
       .hero-grid,.section-head,.eq-layout,.action-grid{grid-template-columns:1fr}
       .stat-card{justify-self:start;max-width:none}
       .section-head .lede{justify-self:start}
       .facts-grid{grid-template-columns:1fr;gap:28px}
       .fact{border-right:0;border-bottom:1px solid var(--line);padding:0 0 28px;margin:0}.fact:last-child{border-bottom:0;padding-bottom:0}
-      /* mobile storytelling: sticky media on top, chapters scroll over */
-      .story-pin{grid-template-columns:1fr;min-height:auto}
-      .story-media{position:sticky;top:64px;height:56svh;min-height:320px;z-index:2}
-      .story-chapters{padding:0 0 6vh;margin-top:-8vh;position:relative;z-index:3}
-      .chapter{min-height:58vh;padding:24px 20px;align-items:flex-end}
-      .chapter-inner{max-width:none;background:rgba(247,246,242,.94);box-shadow:0 8px 30px rgba(0,0,0,.06)}
-      .story-caption{left:20px;bottom:20px;right:20px}
+      .notes-grid{grid-template-columns:1fr}
+      .note{border-right:0;border-bottom:1px solid var(--line)}
+      .note:last-child{border-bottom:0}
     }
     @media (max-width: 720px){
       .wrap{width:min(1180px, calc(100% - 40px))}
       .nav-links{display:none}.fields{grid-template-columns:1fr}
       section.content{padding:72px 0}.lead{font-size:18px}.hero h1{max-width:100%}
-      .hero{padding:124px 0 44px}
-      .chapter{min-height:52vh}
+      .hero{padding:124px 0 40px}
+      .film-copy{padding-bottom:24px}
+      .film-copy-inner{width:min(1180px, calc(100% - 40px))}
+      .film-caption p{font-size:28px}
+      .film-body{font-size:15px;line-height:1.75}
+      .film-hud{margin-top:20px;gap:10px}
+      .film-frame-no{display:none}
+      .film-hint{top:86px;right:16px}
+      .film-overlay{background:
+        linear-gradient(180deg, rgba(12,20,19,.16) 0%, rgba(12,20,19,.10) 30%, rgba(12,20,19,.62) 68%, rgba(12,20,19,.88) 100%);}
     }
     @media (prefers-reduced-motion: reduce){
       .btn{transition:none}
@@ -154,11 +179,12 @@
       <div class="preloader-name">KFRE</div>
     </div>
   </div>
+
   <nav class="nav" id="nav">
     <div class="wrap nav-in">
       <a class="brand" href="#top">KFRE<span>.</span></a>
       <ul class="nav-links">
-        <li><a href="#story">Câu chuyện</a></li>
+        <li><a href="#film">Thước phim</a></li>
         <li><a href="#equation">Công thức</a></li>
         <li><a href="#calculator">Tính nguy cơ</a></li>
       </ul>
@@ -174,7 +200,7 @@
         <p class="lead hero-anim">KFRE ước tính xác suất suy thận sau 2 và 5 năm cho người bệnh thận mạn (CKD giai đoạn 3–5), dựa trên vài chỉ số quen thuộc.</p>
         <div class="hero-actions hero-anim">
           <a class="btn" href="#calculator">Tính nguy cơ của bạn</a>
-          <a class="btn btn-ghost" href="#story">Xem câu chuyện</a>
+          <a class="btn btn-ghost" href="#film">Xem thước phim</a>
         </div>
         <p class="hero-note hero-anim">Dành cho CKD giai đoạn 3–5. Công thức đã được kiểm chứng tại hơn 30 quốc gia.</p>
       </div>
@@ -185,50 +211,56 @@
     </div>
   </header>
 
-  <section class="story" id="story" data-story>
-    <div class="story-top">
-      <div class="wrap">
+  <section class="film" id="film">
+    <div class="film-head">
+      <div class="wrap row">
         <div>
-          <p class="eyebrow" data-reveal>Hành trình thận khoẻ</p>
-          <h2 data-split-reveal>Ba khoảnh khắc, một câu chuyện liền mạch.</h2>
+          <p class="eyebrow" data-reveal>Thước phim</p>
+          <h2 data-split-reveal>Cuộn để tua câu chuyện. Mỗi đoạn là một nhịp phim.</h2>
+          <p class="sub" data-reveal>Một thước phim liên tục: cuộn xuống chạy tới, cuộn lên tua ngược. Không ảnh tĩnh rời rạc — chỉ một chuyển động kể chuyện.</p>
         </div>
-        <div class="story-progress" aria-hidden="true">Cảnh <b id="storyStep">01</b> / 03</div>
       </div>
     </div>
-    <div class="story-pin" data-story-pin>
-      <div class="story-media">
-        <img src="assets/hero.webp" data-story-poster alt="" width="1344" height="752" decoding="async">
-        <canvas data-story-canvas width="720" height="900"></canvas>
-        <div class="story-caption" aria-hidden="true">
-          <div class="cap-k" id="capK">Hiểu về thận</div>
-          <p id="capP">Từ chỉ số nhỏ, thấy được bức tranh lớn.</p>
+
+    <div class="film-pin" data-film-pin>
+      <div class="film-canvas-wrap" data-film-wrap>
+        <img src="assets/hero.webp" data-film-poster alt="Hình ảnh minh hoạ sức khoẻ thận" width="1344" height="752" decoding="async">
+        <canvas data-film-canvas width="1280" height="720" aria-label="Thước phim minh hoạ câu chuyện sức khoẻ thận"></canvas>
+        <div class="film-overlay"></div>
+        <div class="film-vignette"></div>
+        <div class="film-hint">Cuộn để tua phim</div>
+        <div class="film-copy">
+          <div class="film-copy-inner">
+            <div class="film-k" id="capK">01 · Hiểu về thận</div>
+            <p class="film-title" id="capP">Từ chỉ số nhỏ, thấy được bức tranh lớn.</p>
+            <div class="film-body" id="capBody">Thận lọc chất thải khỏi máu. eGFR và albumin niệu cho biết thận đang làm việc ra sao.</div>
+            <div class="film-hud">
+              <div class="film-step" id="filmStep">CẢNH 01/03</div>
+              <div class="film-bar"><div class="film-bar-fill" id="filmBar"></div></div>
+              <div class="film-frame-no" id="frameNo">F 001 / 192</div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="story-chapters">
-        <article class="chapter" data-chapter="0">
-          <div class="chapter-inner">
-            <span class="chapter-num">01 · Thấu hiểu</span>
-            <h3>Khi thận lọc chậm lại, con số sẽ lên tiếng.</h3>
-            <p>Thận lọc chất thải khỏi máu. eGFR và albumin niệu cho biết thận đang làm việc ra sao — những chỉ số quen thuộc nhưng mang ý nghĩa lớn.</p>
-            <p class="mini">Cuộn tiếp: khung hình chuyển mượt sang cảnh xét nghiệm.</p>
-          </div>
-        </article>
-        <article class="chapter" data-chapter="1">
-          <div class="chapter-inner">
-            <span class="chapter-num">02 · Đo lường</span>
-            <h3>Vài xét nghiệm quen thuộc, một bức tranh rõ ràng.</h3>
-            <p>Chỉ cần eGFR, albumin niệu, tuổi và giới tính. KFRE biến các chỉ số đó thành xác suất suy thận sau 2 và 5 năm — dễ hiểu, có cơ sở.</p>
-            <p class="mini">Cuộn tiếp: khung hình chuyển mượt sang cảnh theo dõi hằng ngày.</p>
-          </div>
-        </article>
-        <article class="chapter" data-chapter="2">
-          <div class="chapter-inner">
-            <span class="chapter-num">03 · Hành động</span>
-            <h3>Theo dõi đều đặn để giữ thận khoẻ lâu hơn.</h3>
-            <p>Kiểm soát huyết áp, đường huyết và trao đổi con số nguy cơ với bác sĩ. Hành động sớm là cách giữ lại nhiều năm sống khoẻ nhất.</p>
-            <p class="mini">Cuộn tiếp: tính nguy cơ của bạn ở phần bên dưới.</p>
-          </div>
-        </article>
+    </div>
+
+    <div class="story-notes">
+      <div class="notes-grid wrap" style="width:min(1280px, calc(100% - 48px)); padding:0;">
+        <div class="note active" data-note="0">
+          <span class="n">01 · Thấu hiểu</span>
+          <h3>Chỉ số lên tiếng</h3>
+          <p>Khi thận lọc chậm lại, eGFR giảm và chất thải tích lại. Đọc đúng chỉ số là bước đầu tiên.</p>
+        </div>
+        <div class="note" data-note="1">
+          <span class="n">02 · Đo lường</span>
+          <h3>Nguy cơ rõ ràng</h3>
+          <p>Từ eGFR, albumin niệu, tuổi và giới tính, KFRE cho ra xác suất suy thận sau 2 và 5 năm.</p>
+        </div>
+        <div class="note" data-note="2">
+          <span class="n">03 · Hành động</span>
+          <h3>Giữ thận lâu hơn</h3>
+          <p>Kiểm soát huyết áp, đường huyết và trao đổi con số nguy cơ với bác sĩ để hành động sớm.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -259,7 +291,7 @@
     </div>
   </section>
 
-  <section class="equation content" id="equation" data-section>
+  <section class="equation content" id="equation">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -298,7 +330,7 @@
     </div>
   </section>
 
-  <section class="action content" data-section>
+  <section class="action content">
     <div class="wrap action-grid">
       <div>
         <p class="eyebrow" data-reveal>Bước tiếp theo</p>
@@ -370,13 +402,13 @@
       });
     }
 
-    // storytelling frames (192 frames = 3 scenes xfade, end of one = start of next)
+    // Film: 192 frames, one continuous shot (8s @24fps). Scroll scrubs forward/backward.
     const frameCount = 192;
-    const frameUrls = Array.from({length: frameCount}, (_,i)=>`assets/frames/frame_${String(i+1).padStart(3,'0')}.webp`);
+    const frameUrls = Array.from({length: frameCount}, (_,i)=>`assets/frames/f_${String(i+1).padStart(3,'0')}.webp`);
     const frames = new Array(frameCount).fill(null);
     const frameState = new Array(frameCount).fill(0);
     function loadFrame(i){ if(i<0||i>=frameCount||frameState[i]) return; frameState[i]=1; const img=new Image(); img.decoding='async'; img.onload=()=>{frames[i]=img; frameState[i]=2;}; img.onerror=()=>{frameState[i]=0;}; img.src=frameUrls[i]; }
-    function preloadAround(index, radius=18){ for(let d=0; d<=radius; d++){ loadFrame(index+d); loadFrame(index-d); } }
+    function preloadAround(index, radius=20){ for(let d=0; d<=radius; d++){ loadFrame(index+d); loadFrame(index-d); } }
     function drawFrame(canvas, index){
       const ctx = canvas.getContext('2d'); const img = frames[index]; if(!ctx || !img) return;
       const cw=canvas.width, ch=canvas.height, iw=img.naturalWidth, ih=img.naturalHeight;
@@ -385,9 +417,9 @@
     }
 
     const captions = [
-      {k:'Hiểu về thận', p:'Từ chỉ số nhỏ, thấy được bức tranh lớn.', step:'01'},
-      {k:'Đo lường', p:'Xét nghiệm quen thuộc, nguy cơ rõ ràng.', step:'02'},
-      {k:'Hành động', p:'Theo dõi đều đặn để giữ thận khoẻ lâu hơn.', step:'03'}
+      {k:'01 · Hiểu về thận', p:'Từ chỉ số nhỏ, thấy được bức tranh lớn.', body:'Thận lọc chất thải khỏi máu. eGFR và albumin niệu cho biết thận đang làm việc ra sao.'},
+      {k:'02 · Đo lường', p:'Xét nghiệm quen thuộc, nguy cơ rõ ràng.', body:'Từ eGFR, albumin niệu, tuổi và giới tính, KFRE cho ra xác suất suy thận sau 2 và 5 năm.'},
+      {k:'03 · Hành động', p:'Giữ thận khoẻ lâu hơn bằng hành động sớm.', body:'Kiểm soát huyết áp, đường huyết và trao đổi con số nguy cơ với bác sĩ để bảo vệ thận.'}
     ];
 
     if(!reduce && window.gsap && window.ScrollTrigger && window.Lenis){
@@ -398,9 +430,9 @@
       gsap.ticker.lagSmoothing(0);
 
       const loader = document.querySelector('[data-preloader]');
-      const bar = document.querySelector('[data-preloader-bar]');
+      const barPre = document.querySelector('[data-preloader-bar]');
       const tlLoad = gsap.timeline({defaults:{ease:'power3.out'}});
-      tlLoad.to(bar, {scaleX:1, duration:1.0, ease:'power2.inOut'})
+      tlLoad.to(barPre, {scaleX:1, duration:1.0, ease:'power2.inOut'})
             .to(loader, {yPercent:-100, duration:0.9, ease:'power4.inOut'}, '+=0.1')
             .add(()=>{ loader.style.display='none'; }, '>-0.1');
 
@@ -429,43 +461,51 @@
         ScrollTrigger.create({trigger:el, start:'top 85%', onEnter:()=>t.play(), onEnterBack:()=>t.play(), onLeaveBack:()=>{t.pause(0); el.textContent='0';}});
       });
 
-      // story scrub
-      const canvas = document.querySelector('[data-story-canvas]');
-      const poster = document.querySelector('[data-story-poster]');
-      const story = document.querySelector('[data-story]');
+      // film scrub
+      const canvas = document.querySelector('[data-film-canvas]');
+      const poster = document.querySelector('[data-film-poster]');
+      const pin = document.querySelector('[data-film-pin]');
       const capK = document.getElementById('capK');
       const capP = document.getElementById('capP');
-      const stepEl = document.getElementById('storyStep');
+      const capBody = document.getElementById('capBody');
+      const stepEl = document.getElementById('filmStep');
+      const frameNo = document.getElementById('frameNo');
+      const barFill = document.getElementById('filmBar');
+      const notes = Array.from(document.querySelectorAll('[data-note]'));
       let lastFrame = -1; let lastStep = -1;
-      preloadAround(0, 24);
+      preloadAround(0, 28);
 
+      function setStep(step){
+        capK.textContent = captions[step].k;
+        capP.textContent = captions[step].p;
+        capBody.textContent = captions[step].body;
+        stepEl.textContent = 'CẢNH 0' + (step+1) + '/03';
+        notes.forEach((n,i)=> n.classList.toggle('active', i===step));
+      }
       function renderProgress(p){
         p = Math.max(0, Math.min(1, p));
         const idx = Math.max(0, Math.min(frameCount-1, Math.round(p * (frameCount-1))));
-        preloadAround(idx, 18);
+        preloadAround(idx, 22);
         if(idx !== lastFrame && frames[idx]){ drawFrame(canvas, idx); lastFrame = idx; poster.style.opacity='0'; }
+        barFill.style.width = (p*100).toFixed(2) + '%';
+        frameNo.textContent = 'F ' + String(idx+1).padStart(3,'0') + ' / 192';
         const step = p < 0.335 ? 0 : (p < 0.67 ? 1 : 2);
-        if(step !== lastStep){
-          lastStep = step; capK.textContent = captions[step].k; capP.textContent = captions[step].p; stepEl.textContent = captions[step].step;
-        }
+        if(step !== lastStep){ lastStep = step; setStep(step); }
       }
+
       const first = new Image();
-      first.onload = ()=>{ frames[0]=first; frameState[0]=2; drawFrame(canvas,0); poster.style.opacity='0'; };
+      first.onload = ()=>{ frames[0]=first; frameState[0]=2; drawFrame(canvas,0); poster.style.opacity='0'; renderProgress(0); };
       first.src = frameUrls[0];
 
       ScrollTrigger.create({
-        trigger: story,
+        trigger: pin,
         start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.25,
+        end: '+=200%',
+        pin: true,
+        scrub: 0.35,
+        anticipatePin: 1,
         onUpdate: (self)=> renderProgress(self.progress),
         onRefresh: (self)=> renderProgress(self.progress)
-      });
-
-      // subtle chapter reveal tied to scroll (also reverses)
-      gsap.utils.toArray('.chapter-inner').forEach((el)=>{
-        gsap.fromTo(el, {y:40, autoAlpha:0.65}, {y:0, autoAlpha:1, ease:'none',
-          scrollTrigger:{trigger:el.parentElement, start:'top 80%', end:'top 35%', scrub:0.6}});
       });
 
       window.addEventListener('load', ()=> ScrollTrigger.refresh());
