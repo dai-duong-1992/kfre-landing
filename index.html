@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KFRE — Biết nguy cơ suy thận, sớm đủ để hành động</title>
-  <meta name="description" content="Trang landing mẫu cho Kidney Failure Risk Equation (KFRE): hiểu bệnh thận mạn, xem yếu tố nguy cơ và ước tính xác suất suy thận sau 2–5 năm từ eGFR, albumin niệu, tuổi và giới.">
+  <meta name="description" content="Landing page mẫu cho Kidney Failure Risk Equation (KFRE): hiểu bệnh thận mạn, xem yếu tố nguy cơ và ước tính xác suất suy thận sau 2–5 năm.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
     *{box-sizing:border-box}
     html{scroll-behavior:auto}
     body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-    img{display:block;max-width:100%;height:auto}
+    img,canvas{display:block;max-width:100%}
     a{color:inherit}
     .wrap{width:min(1180px, calc(100% - 48px));margin:0 auto}
     .eyebrow{font-size:14px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:14px}
@@ -45,10 +45,13 @@
     .brand span{color:var(--teal)}
     .nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px;color:#3e4a48}
     .nav-links a{text-decoration:none}.nav-links a:hover{color:var(--teal)}
+    /* hero */
     .hero{min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 72px;position:relative;overflow:hidden}
-    .hero-media{position:absolute;inset:0;z-index:0;overflow:hidden}
-    .hero-media img{width:100%;height:118%;object-fit:cover;object-position:62% 45%;will-change:transform}
-    .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, rgba(247,246,242,.96) 0%, rgba(247,246,242,.88) 34%, rgba(247,246,242,.35) 62%, rgba(247,246,242,.10) 100%)}
+    .hero-media{position:absolute;inset:0;z-index:0;overflow:hidden;background:#d8ddd9}
+    .hero-media canvas,.hero-media img{width:100%;height:118%;object-fit:cover;object-position:62% 45%;will-change:transform}
+    .hero-media canvas{position:absolute;inset:0;height:118%}
+    .hero-media img{position:absolute;inset:0}
+    .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, rgba(247,246,242,.96) 0%, rgba(247,246,242,.88) 34%, rgba(247,246,242,.35) 62%, rgba(247,246,242,.10) 100%);pointer-events:none}
     .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
     .hero-copy{max-width:740px}.hero h1{margin:22px 0 28px}.hero .lead{margin-bottom:36px}
     .hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
@@ -61,6 +64,7 @@
     .scroll-cue i{width:1px;height:36px;background:#8a9693;display:block;position:relative;overflow:hidden}
     .scroll-cue i::after{content:"";position:absolute;left:0;top:-10px;width:1px;height:10px;background:var(--teal);animation:drop 1.8s ease infinite}
     @keyframes drop{to{top:36px}}
+    .frame-badge{position:absolute;right:24px;bottom:28px;z-index:2;font-size:12px;color:#5f6b69;background:rgba(247,246,242,.7);padding:8px 12px;border:1px solid rgba(0,0,0,.06);backdrop-filter:blur(4px)}
     .split-word-mask{display:inline-block;overflow:hidden;vertical-align:top;padding-top:.14em;margin-top:-.14em;padding-bottom:.08em;margin-bottom:-.08em}
     .split-word{display:inline-block;will-change:transform,opacity,filter}
     section{padding:96px 0}
@@ -74,6 +78,12 @@
     .fact .big{font-family:var(--serif);font-size:clamp(44px,4.5vw,68px);line-height:1;color:var(--ink)}
     .fact .big em{font-style:normal;color:var(--teal)}
     .fact p{margin-top:16px;font-size:16px;color:var(--muted);line-height:1.75;max-width:320px}
+    .visual-band{padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#eceae6}
+    .visual-grid{display:grid;grid-template-columns:1.2fr .8fr;min-height:520px}
+    .visual-grid figure{margin:0;position:relative;overflow:hidden;min-height:420px}
+    .visual-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+    .visual-grid figure:hover img{transform:scale(1.02)}
+    .visual-cap{position:absolute;left:24px;bottom:24px;background:rgba(247,246,242,.86);padding:14px 18px;font-size:14px;color:#34403e;max-width:320px;line-height:1.7;backdrop-filter:blur(4px)}
     .causes-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
     .cause-cards{display:grid;gap:20px;margin-top:36px}
     .cause{display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
@@ -111,21 +121,28 @@
     footer{padding:44px 0 56px}.foot{display:flex;justify-content:space-between;gap:30px;align-items:flex-start;border-top:1px solid var(--line);padding-top:28px}
     .foot p{font-size:14px;color:#6a7573;max-width:720px;line-height:1.8}.foot .brand{font-size:20px}
     @media (max-width: 980px){
-      .hero-inner,.section-head,.causes-grid,.eq-layout,.action-grid{grid-template-columns:1fr}
+      .hero{min-height:auto;padding:92px 0 0;display:block}
+      .hero-media{position:relative;inset:auto;height:min(72vw, 62svh);min-height:340px}
+      .hero-media canvas,.hero-media img{position:absolute;inset:0;height:100%;width:100%;object-position:58% 42%}
+      .hero-media::after{background:linear-gradient(180deg, rgba(247,246,242,0.05) 0%, rgba(247,246,242,0.10) 45%, rgba(247,246,242,.92) 100%)}
+      .hero-inner{grid-template-columns:1fr;padding:28px 0 56px;gap:24px}
       .hero-aside{justify-self:start}
-      .hero-media::after{background:linear-gradient(180deg, rgba(247,246,242,.68) 0%, rgba(247,246,242,.90) 52%, rgba(247,246,242,.98) 100%)}
+      .section-head,.causes-grid,.eq-layout,.action-grid,.visual-grid{grid-template-columns:1fr}
       .section-head .lede{justify-self:start}
       .facts-grid{grid-template-columns:1fr;gap:28px}
       .fact{border-right:0;border-bottom:1px solid var(--line);padding:0 0 28px;margin:0}.fact:last-child{border-bottom:0;padding-bottom:0}
+      .visual-grid{min-height:auto}.visual-grid figure{min-height:300px}
     }
     @media (max-width: 720px){
       .wrap{width:min(1180px, calc(100% - 40px))}
       .nav-links{display:none}.fields{grid-template-columns:1fr}
-      section{padding:72px 0}.hero{min-height:auto;padding:124px 0 56px}.lead{font-size:18px}.hero h1{max-width:100%}
+      section{padding:72px 0}.lead{font-size:18px}.hero h1{max-width:100%}
+      .frame-badge{right:16px;bottom:16px}
     }
     @media (prefers-reduced-motion: reduce){
       .scroll-cue i::after{animation:none}.btn{transition:none}
       .split-word{opacity:1!important;transform:none!important;filter:none!important}
+      .visual-grid img{transition:none}
     }
   </style>
 </head>
@@ -148,9 +165,11 @@
       <a class="btn btn-ghost" href="#calculator" style="padding:12px 20px">Kiểm tra nguy cơ</a>
     </div>
   </nav>
+
   <header class="hero" id="top" data-hero>
-    <div class="hero-media" aria-hidden="true">
+    <div class="hero-media" data-hero-media aria-hidden="true">
       <img src="assets/hero.webp" data-hero-img alt="" width="1344" height="752" fetchpriority="high" decoding="async">
+      <canvas data-hero-canvas width="720" height="406"></canvas>
     </div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
@@ -171,7 +190,9 @@
       </div>
     </div>
     <div class="scroll-cue" aria-hidden="true"><i></i> Cuộn xuống</div>
+    <div class="frame-badge" aria-hidden="true">Cuộn để xem chuyển động</div>
   </header>
+
   <section class="facts" id="about" data-section>
     <div class="wrap">
       <div class="section-head">
@@ -197,6 +218,20 @@
       </div>
     </div>
   </section>
+
+  <section class="visual-band" aria-label="Hình ảnh minh hoạ">
+    <div class="visual-grid">
+      <figure data-reveal>
+        <img src="assets/lab.webp" alt="Mẫu xét nghiệm và vật phẩm thủy tinh trong tông màu ấm, gợi bối cảnh theo dõi sức khỏe thận" loading="lazy" width="1168" height="880">
+        <figcaption class="visual-cap">Chỉ số xét nghiệm quen thuộc như eGFR và albumin niệu là nền tảng để ước tính nguy cơ.</figcaption>
+      </figure>
+      <figure data-reveal>
+        <img src="assets/care.webp" alt="Máy đo huyết áp và sổ ghi chép trên bàn gỗ, gợi việc theo dõi sức khỏe tại nhà" loading="lazy" width="1168" height="880">
+        <figcaption class="visual-cap">Theo dõi huyết áp và đường huyết đều đặn giúp bảo vệ chức năng thận lâu hơn.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="causes" data-section>
     <div class="wrap causes-grid">
       <div>
@@ -231,6 +266,7 @@
       </div>
     </div>
   </section>
+
   <section class="equation" id="equation" data-section>
     <div class="wrap">
       <div class="section-head">
@@ -269,6 +305,7 @@
       </div>
     </div>
   </section>
+
   <section class="action" data-section>
     <div class="wrap action-grid">
       <div>
@@ -288,6 +325,7 @@
       </div>
     </div>
   </section>
+
   <footer>
     <div class="wrap foot">
       <div>
@@ -297,6 +335,7 @@
       <p>Nguồn: kidneyfailurerisk.com · JAMA 2011;305(15) · JAMA 2016;315(2).</p>
     </div>
   </footer>
+
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
@@ -304,6 +343,7 @@
     const nav = document.getElementById('nav');
     const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
     window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
     function kfre4(age, sex, egfr, acr){
       const male = sex === 'male' ? 1 : 0;
       const logAcr = Math.log(Math.max(acr, 0.1));
@@ -324,6 +364,7 @@
       document.getElementById('r5').innerHTML = fmt(p5) + '<small> / 5 năm</small>';
       document.getElementById('result').classList.add('show');
     });
+
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function splitWords(el){
       if(el.dataset.splitReady) return; el.dataset.splitReady = '1';
@@ -336,45 +377,116 @@
         m.appendChild(w); el.appendChild(m);
       });
     }
+
+    // frame scrub (5s * 24fps = 120 frames)
+    const frameCount = 120;
+    const frameUrls = Array.from({length: frameCount}, (_,i)=>`assets/frames/frame_${String(i+1).padStart(3,'0')}.webp`);
+    const frames = new Array(frameCount).fill(null);
+    const frameState = new Array(frameCount).fill(0); // 0 none,1 loading,2 ready
+    function loadFrame(i){
+      if(i<0||i>=frameCount||frameState[i]) return;
+      frameState[i]=1; const img=new Image(); img.decoding='async';
+      img.onload=()=>{frames[i]=img; frameState[i]=2;};
+      img.onerror=()=>{frameState[i]=0;};
+      img.src=frameUrls[i];
+    }
+    function preloadAround(index, radius=14){
+      for(let d=0; d<=radius; d++){ loadFrame(index+d); loadFrame(index-d); }
+    }
+
+    function drawFrame(canvas, index){
+      const ctx = canvas.getContext('2d'); const img = frames[index];
+      if(!ctx || !img) return;
+      const cw = canvas.width, ch = canvas.height;
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const scale = Math.max(cw/iw, ch/ih);
+      const sw = cw/scale, sh = ch/scale;
+      const sx = (iw-sw)/2, sy = (ih-sh)/2;
+      ctx.clearRect(0,0,cw,ch);
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch);
+    }
+
     if(!reduce && window.gsap && window.ScrollTrigger && window.Lenis){
       gsap.registerPlugin(ScrollTrigger);
       const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 });
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add((t)=> lenis.raf(t * 1000));
       gsap.ticker.lagSmoothing(0);
+
       const loader = document.querySelector('[data-preloader]');
       const bar = document.querySelector('[data-preloader-bar]');
       const heroImg = document.querySelector('[data-hero-img]');
+      const heroCanvas = document.querySelector('[data-hero-canvas]');
+      const hero = document.querySelector('[data-hero]');
+
+      // preload initial frames
+      preloadAround(0, 18);
+
+      let lastFrame = -1;
+      function renderByProgress(p){
+        const idx = Math.max(0, Math.min(frameCount-1, Math.round(p * (frameCount-1))));
+        preloadAround(idx, 16);
+        if(idx !== lastFrame && frames[idx]){
+          drawFrame(heroCanvas, idx);
+          lastFrame = idx;
+          heroImg.style.opacity = '0';
+        }
+      }
+
       const tlLoad = gsap.timeline({defaults:{ease:'power3.out'}});
       tlLoad.to(bar, {scaleX:1, duration:1.0, ease:'power2.inOut'})
             .to(loader, {yPercent:-100, duration:0.9, ease:'power4.inOut'}, '+=0.1')
             .add(()=>{ loader.style.display='none'; }, '>-0.1');
-      gsap.to(heroImg, { yPercent: 18, ease:'none', scrollTrigger:{ trigger:'[data-hero]', start:'top top', end:'bottom top', scrub:1 } });
+
+      // hero parallax + frame scrub (reverse on scroll up because scrub)
+      gsap.to(heroImg, { yPercent: 16, ease:'none', scrollTrigger:{ trigger:hero, start:'top top', end:'bottom top', scrub:1 } });
+      gsap.to(heroCanvas, { yPercent: 16, ease:'none', scrollTrigger:{ trigger:hero, start:'top top', end:'bottom top', scrub:1 } });
+      ScrollTrigger.create({
+        trigger: hero,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 0.2,
+        onUpdate: (self)=> renderByProgress(self.progress),
+        onRefresh: (self)=> renderByProgress(self.progress)
+      });
+
+      // hero entrance
       tlLoad.from('.hero-anim', {y:28, autoAlpha:0, duration:0.9, stagger:0.1}, '-=0.45');
       const h1 = document.querySelector('h1[data-split-reveal]');
       splitWords(h1);
       tlLoad.from(h1.querySelectorAll('.split-word'), {yPercent:110, autoAlpha:0, filter:'blur(8px)', duration:1.0, ease:'power4.out', stagger:0.045}, '-=0.8');
+
+      // reversible reveals (scroll up reverses)
       document.querySelectorAll('h2[data-split-reveal]').forEach(el=>{
         splitWords(el);
         gsap.fromTo(el.querySelectorAll('.split-word'),
           {yPercent:110, autoAlpha:0, filter:'blur(6px)'},
-          {yPercent:0, autoAlpha:1, filter:'blur(0px)', duration:0.95, ease:'power4.out', stagger:0.04,
-           scrollTrigger:{trigger:el, start:'top 84%', once:true}});
+          {yPercent:0, autoAlpha:1, filter:'blur(0px)', duration:0.9, ease:'power4.out', stagger:0.04,
+           scrollTrigger:{trigger:el, start:'top 86%', end:'bottom 20%', toggleActions:'play reverse play reverse'}});
       });
-      gsap.utils.toArray('[data-reveal]').forEach((el)=>{
+
+      gsap.utils.toArray('[data-reveal]').forEach((el, i)=>{
         gsap.fromTo(el, {y:34, autoAlpha:0, filter:'blur(6px)'}, {
-          y:0, autoAlpha:1, filter:'blur(0px)', duration:0.9, ease:'power3.out',
-          scrollTrigger:{trigger:el, start:'top 86%', once:true}
+          y:0, autoAlpha:1, filter:'blur(0px)', duration:0.85, ease:'power3.out',
+          scrollTrigger:{trigger:el, start:'top 88%', end:'bottom 15%', toggleActions:'play reverse play reverse'}
         });
       });
+
+      // counters reverse when leaving back
       document.querySelectorAll('.count[data-count]').forEach(el=>{
         const target = parseFloat(el.dataset.count);
         const obj = {v:0};
-        gsap.to(obj, {v:target, duration:1.4, ease:'power2.out', snap:{v:1},
-          scrollTrigger:{trigger:el, start:'top 85%', once:true},
+        const t = gsap.to(obj, {v:target, duration:1.2, ease:'power2.out', snap:{v:1}, paused:true,
           onUpdate:()=>{ el.textContent = Math.round(obj.v); }
         });
+        ScrollTrigger.create({trigger:el, start:'top 85%', onEnter:()=>t.play(), onEnterBack:()=>t.play(), onLeaveBack:()=>{t.pause(0); el.textContent='0';}});
       });
+
+      // ensure first frame paints when ready
+      const first = new Image();
+      first.onload = ()=>{ frames[0]=first; frameState[0]=2; drawFrame(heroCanvas,0); heroImg.style.opacity='0'; };
+      first.src = frameUrls[0];
+
       window.addEventListener('load', ()=> ScrollTrigger.refresh());
     } else {
       const loader = document.querySelector('[data-preloader]'); if(loader) loader.remove();
