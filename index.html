@@ -306,7 +306,7 @@
           <div class="eq-point" data-reveal><div class="mark">02</div><div><h3>Dựa trên xét nghiệm sẵn có</h3><p>Chỉ cần eGFR và albumin niệu — những chỉ số bạn thường đã có trong kết quả khám.</p></div></div>
           <div class="eq-point" data-reveal><div class="mark">03</div><div><h3>Phục vụ quyết định thực tế</h3><p>Một tỷ lệ phần trăm cụ thể giúp người bệnh và bác sĩ quyết định theo dõi, điều trị hay chuẩn bị kế hoạch chăm sóc.</p></div></div>
         </div>
-        <div class="calc" id="calculator" data-reveal>
+        <div class="calc" id="calculator">
           <p class="eyebrow">Tính nhanh</p>
           <h3>Nguy cơ của bạn là bao nhiêu?</h3>
           <p class="sub">Ước tính xác suất suy thận sau 2 và 5 năm. Đây là bản ước tính minh hoạ — hãy trao đổi kết quả với bác sĩ.</p>
@@ -446,12 +446,12 @@
         gsap.fromTo(el.querySelectorAll('.split-word'),
           {yPercent:110, autoAlpha:0, filter:'blur(6px)'},
           {yPercent:0, autoAlpha:1, filter:'blur(0px)', duration:0.9, ease:'power4.out', stagger:0.04,
-           scrollTrigger:{trigger:el, start:'top 86%', end:'bottom 15%', toggleActions:'play reverse play reverse'}});
+           scrollTrigger:{trigger:el, start:'top 86%', end:'bottom 15%', toggleActions:'play none none reverse'}});
       });
       gsap.utils.toArray('[data-reveal]').forEach((el)=>{
         gsap.fromTo(el, {y:34, autoAlpha:0, filter:'blur(6px)'}, {
           y:0, autoAlpha:1, filter:'blur(0px)', duration:0.85, ease:'power3.out',
-          scrollTrigger:{trigger:el, start:'top 88%', end:'bottom 12%', toggleActions:'play reverse play reverse'}
+          scrollTrigger:{trigger:el, start:'top 88%', end:'bottom 12%', toggleActions:'play none none reverse'}
         });
       });
       document.querySelectorAll('.count[data-count]').forEach(el=>{
